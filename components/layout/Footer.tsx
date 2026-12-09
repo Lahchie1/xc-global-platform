@@ -209,6 +209,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/refer-and-earn" className="text-text-secondary hover:text-text-primary transition-colors">
+                  Refer &amp; Earn
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="text-text-secondary hover:text-text-primary transition-colors">
                   Privacy Policy
                 </Link>
