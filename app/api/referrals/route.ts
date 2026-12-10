@@ -101,6 +101,68 @@ export async function POST(req: NextRequest) {
       if (dbError) {
         console.warn("[Referrals API] Supabase insert note:", dbError.message);
       }
+
+      // Also deliver a copy to the Admin Dashboard Inbox (public.received_emails)
+      const subjectLine = `[Referral] ${referrer.fullName.trim()} referred ${businesses.length} business${businesses.length > 1 ? "es" : ""}`;
+      const plainSummary = [
+        `Referrer: ${referrer.fullName.trim()} (${referrer.category.trim()})`,
+        `Email: ${referrer.email.trim()}`,
+        `Phone / WhatsApp: ${referrer.phone.trim()}`,
+        "",
+        ...businesses.map(
+          (biz, idx) =>
+            `--- Referred Business #${idx + 1} ---\n` +
+            `Business Name: ${biz.businessName.trim()}\n` +
+            `Contact Person: ${biz.contactName.trim()}\n` +
+            `Contact Email: ${biz.contactEmail.trim()}\n` +
+            `Contact Phone: ${biz.contactPhone.trim()}\n` +
+            `Service of Interest: ${biz.serviceInterest.trim()}\n` +
+            (biz.website?.trim() ? `Website / Social: ${biz.website.trim()}\n` : "") +
+            (biz.context?.trim() ? `Context: ${biz.context.trim()}\n` : "")
+        ),
+      ].join("\n");
+
+      const inboxHtml = `
+        <div style="font-family: sans-serif; color: #111827; line-height: 1.6;">
+          <h3 style="margin: 0 0 8px;">New Referral Submission</h3>
+          <p style="margin: 2px 0;"><strong>Referrer:</strong> ${referrer.fullName.trim()} (${referrer.category.trim()})</p>
+          <p style="margin: 2px 0;"><strong>Email:</strong> ${referrer.email.trim()}</p>
+          <p style="margin: 2px 0;"><strong>Phone / WhatsApp:</strong> ${referrer.phone.trim()}</p>
+          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 14px 0;" />
+          ${businesses
+            .map(
+              (biz, idx) => `
+              <div style="margin-bottom: 12px; padding: 12px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;">
+                <p style="margin: 0 0 6px; font-weight: 700;">Referred Business #${idx + 1}: ${biz.businessName.trim()}</p>
+                <p style="margin: 2px 0;"><strong>Contact:</strong> ${biz.contactName.trim()}</p>
+                <p style="margin: 2px 0;"><strong>Email:</strong> ${biz.contactEmail.trim()}</p>
+                <p style="margin: 2px 0;"><strong>Phone:</strong> ${biz.contactPhone.trim()}</p>
+                <p style="margin: 2px 0;"><strong>Service:</strong> ${biz.serviceInterest.trim()}</p>
+                ${biz.website?.trim() ? `<p style="margin: 2px 0;"><strong>Website / Social:</strong> ${biz.website.trim()}</p>` : ""}
+                ${biz.context?.trim() ? `<p style="margin: 2px 0;"><strong>Context:</strong> ${biz.context.trim()}</p>` : ""}
+              </div>`
+            )
+            .join("")}
+        </div>
+      `;
+
+      const { error: inboxError } = await adminClient
+        .from("received_emails")
+        .insert({
+          resend_email_id: `referral-${crypto.randomUUID()}`,
+          from_email: referrer.email.trim(),
+          from_name: referrer.fullName.trim(),
+          to_email: "hello@xcglobalhq.com",
+          subject: subjectLine,
+          body_text: plainSummary,
+          body_html: inboxHtml,
+          is_read: false,
+          received_at: new Date().toISOString(),
+        });
+
+      if (inboxError) {
+        console.warn("[Referrals API] Inbox insert note:", inboxError.message);
+      }
     } catch (dbErr) {
       console.warn("[Referrals API] Supabase warning:", dbErr);
     }

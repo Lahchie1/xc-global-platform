@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
@@ -47,6 +48,79 @@ XC Global bridges marketing leaders and specialized execution talent directly in
 - Replace vague agency retainers with milestone-driven sprint objectives tracked inside **GrowthOS**.
   `,
 };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  let post: {
+    title?: string;
+    excerpt?: string | null;
+    cover_image?: string | null;
+    published_at?: string | null;
+    author?: string | null;
+  } | null = null;
+
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("title, excerpt, cover_image, published_at, author")
+      .eq("slug", slug)
+      .eq("published", true)
+      .single();
+
+    if (data) post = data;
+  } catch {
+    // fallback
+  }
+
+  if (!post && slug === fallbackArticle.slug) {
+    post = fallbackArticle;
+  }
+
+  if (!post?.title) {
+    return {
+      title: "Dispatch Not Found",
+    };
+  }
+
+  const description =
+    post.excerpt ||
+    "Insights and growth engineering playbooks from XC Global Limited.";
+  const ogImage = post.cover_image || "https://xcglobalhq.com/hero-bg.png";
+
+  return {
+    title: {
+      absolute: `${post.title} | XC Global Blog`,
+    },
+    description,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `https://xcglobalhq.com/blog/${slug}`,
+      title: `${post.title} | XC Global Blog`,
+      description,
+      publishedTime: post.published_at || undefined,
+      authors: post.author ? [post.author] : ["XC Global Limited"],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | XC Global Blog`,
+      description,
+      images: [ogImage],
+    },
+  };
+}
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;

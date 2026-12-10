@@ -125,7 +125,7 @@ export default function ReferAndEarnPage() {
     <>
       <Navbar />
 
-      <main className="w-full pt-28 pb-20 bg-background">
+      <main className="w-full pt-28 bg-background">
         {/* Hero */}
         <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-14 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-badge-gold-bg text-badge-gold-text text-xs font-semibold uppercase tracking-wider mb-4">
@@ -220,7 +220,7 @@ export default function ReferAndEarnPage() {
         </section>
 
         {/* How to Get Started & Form */}
-        <section className="max-w-4xl mx-auto px-6 lg:px-12 pb-16">
+        <section className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-8 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-text-primary">How to Get Started</h2>
             <p className="text-sm text-text-secondary max-w-2xl mx-auto leading-relaxed">

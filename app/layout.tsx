@@ -11,12 +11,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://xcglobalhq.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     template: "%s | XC Global Limited",
     default: "XC Global Limited | Modern Growth & Elite Marketing Talent Ecosystem",
   },
   description:
-    "We bridge high-performing marketing leaders and specialized execution talent with tech startups, fintech, SaaS, Web3, and AI scale-ups.",
+    "We combine strategy, marketing, and growth talent to help startups and tech scale-ups build marketing engines, reach new markets, and scale globally.",
   keywords: [
     "growth marketing",
     "marketing talent",
@@ -34,16 +38,24 @@ export const metadata: Metadata = {
     siteName: "XC Global Limited",
     title: "XC Global Limited | Modern Growth & Elite Marketing Talent Ecosystem",
     description:
-      "Empowering high-growth tech ventures with elite marketing talent and revenue execution.",
+      "We combine strategy, marketing, and growth talent to help startups and tech scale-ups build marketing engines, reach new markets, and scale globally.",
+    images: [
+      {
+        url: "https://xcglobalhq.com/hero-bg.png",
+        width: 1200,
+        height: 630,
+        alt: "XC Global Limited",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "XC Global Limited | Growth & Talent Ecosystem",
+    title: "XC Global Limited | Modern Growth & Elite Marketing Talent Ecosystem",
     description:
-      "Empowering high-growth tech ventures with elite marketing talent and revenue execution.",
+      "We combine strategy, marketing, and growth talent to help startups and tech scale-ups build marketing engines, reach new markets, and scale globally.",
+    images: ["https://xcglobalhq.com/hero-bg.png"],
     site: "@xcglobalhq",
   },
-  metadataBase: new URL("https://xcglobalhq.com"),
   icons: {
     icon: [
       { url: "/brand/logomark-dark.svg", type: "image/svg+xml" },
