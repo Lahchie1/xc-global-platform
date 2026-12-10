@@ -64,7 +64,7 @@ export function Logo({
   const baseColor = variant === "white" ? "#ffffff" : "#111827";
 
   if (type === "mark") {
-    const defaultH = 34;
+    const defaultH = 31;
     const finalH = height ?? defaultH;
     // Standalone logomark viewBox aspect: 687 / 443 ≈ 1.55
     const finalW = width && !height ? width : Math.round(finalH * (687 / 443));
@@ -93,7 +93,7 @@ export function Logo({
   }
 
   // Complete horizontal logo
-  const defaultH = 36;
+  const defaultH = 32;
   const finalH = height ?? defaultH;
   // Complete logo viewBox aspect: 824 / 140 ≈ 5.886
   const finalW = width && !height ? width : Math.round(finalH * (824 / 140));

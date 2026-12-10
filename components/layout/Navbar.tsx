@@ -148,7 +148,7 @@ export function Navbar() {
           className="flex items-center gap-2 group"
           aria-label="XC Global — Go to homepage"
         >
-          <Logo variant="dark" type="complete" height={36} priority />
+          <Logo variant="dark" type="complete" height={32} priority />
         </Link>
 
         {/* Desktop Navigation */}
