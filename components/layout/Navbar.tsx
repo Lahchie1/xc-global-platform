@@ -55,7 +55,7 @@ const otherNavLinks = [
   { name: "About Us", href: "/about" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
-  { name: "Refer & Earn", href: "/refer-and-earn" },
+  { name: "Earn", href: "/refer-and-earn" },
 ];
 
 export function Navbar() {

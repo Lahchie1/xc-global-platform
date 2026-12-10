@@ -1,0 +1,18 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+build/
+package-lock.json
+
+# Static Media & Mockups (Tag manually if needed)
+public/
+assets/
+stitch_screens/
+
+# Past Database Migrations (Tag manually if needed)
+supabase/migrations/
+
+# Logs & Environment
+*.log
+.env*

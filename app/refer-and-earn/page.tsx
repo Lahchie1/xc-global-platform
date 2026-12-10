@@ -507,7 +507,7 @@ export default function ReferAndEarnPage() {
 
                         <div className="space-y-1.5">
                           <label className="text-xs font-bold uppercase tracking-wider text-text-primary">
-                            Business Website / Social Media Link (Optional)
+                            Website / Social Media Link (Optional)
                           </label>
                           <input
                             type="text"
@@ -586,7 +586,7 @@ export default function ReferAndEarnPage() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Submit Referral{businesses.length > 1 ? "s" : ""}</span>
+                      <span>Start Earning</span>
                     </>
                   )}
                 </button>
