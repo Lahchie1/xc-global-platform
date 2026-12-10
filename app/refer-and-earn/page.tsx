@@ -125,7 +125,7 @@ export default function ReferAndEarnPage() {
     <>
       <Navbar />
 
-      <main className="w-full pt-28 bg-background">
+      <main className="w-full pt-28 pb-12 bg-background">
         {/* Hero */}
         <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-14 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-badge-gold-bg text-badge-gold-text text-xs font-semibold uppercase tracking-wider mb-4">
